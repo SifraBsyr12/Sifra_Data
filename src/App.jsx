@@ -90,15 +90,20 @@ export default function App() {
       <section id="services" className="alt"><div className="wrap">
         <div className="head"><h2>Services I provide</h2><p>Everything you need to keep your data accurate and your sales pipeline full.</p></div>
         <div className="svcgrid">
-          {d.services.map(([ic, t, b]) => (
-            <article className="svc" key={t}><div className="ic"><Icon name={ic} /></div><h3>{t}</h3><p>{b}</p></article>
-          ))}
+          {d.services.map(([ic, t, b, img]) => (
+  <article className="svc" key={t}>
+    {img && <img className="svcimg" src={img} alt={t} loading="lazy" />}
+    <div className="ic"><Icon name={ic} /></div>
+    <h3>{t}</h3>
+    <p>{b}</p>
+  </article>
+))}
         </div>
       </div></section>
 
       <section id="projects"><div className="wrap">
         <div className="head"><h2>Sample projects</h2><p>Examples of the work I deliver and how I approach it.</p></div>
-        <div className="note">These are sample projects built with fictional data to show my process and quality. They are not past client work.</div>
+       
         <div className="grid">
           {d.samples.map((x, i) => (
             <article className="p" key={x.title}>
